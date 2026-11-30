@@ -184,7 +184,7 @@ Hook environment variables: `$TAPE_NAME`, `$TAPE_DIR`, `$CONFIG_DIR`.
 ## How it works
 
 - **Tape** — a full `~/.config`-style folder (a rice, your dotfiles) with a `tape.toml`.
-- **Target** — any file or folder in the tape (like `hypr/`, `nvim/`, `.zshrc`) that gets swapped into your `~/.config`.
+- **Target** — any file or folder in the tape (like `hypr/`, `nvim/`, `.zshrc`) that gets swapped into your `~/.config`. **Tape Targets** come from the inserted tape while **Config Targets** are your original configs that remain untouched if the tape doesn't override them.
 - **Hooks** — shell commands run after insert, eject, or install.
 
 **Why it matters:** install scripts override your configs or backup the whole folder and makes a fresh one. This means you might lose your hyprland or chromium keys forcing you to lose your keybinds or have to login again to your gmail. Tapes keeps everything the tape doesn't provide and leaves your `chromium/` keys or whatever untouched. It requires one command to try out a new config and another to return back to your previous one and because it only touches `~/.config`, it works on every distro, every WM/DE as well as every rice. However tapes utilizes the linux `renameat2` syscall so it only works on linux (for now)
