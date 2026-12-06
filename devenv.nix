@@ -23,39 +23,39 @@
   '';
 
   scripts.release-version.exec = ''
-        exec ${pkgs.zsh}/bin/zsh -c '
-          if [ -z "$1" ] || [ -z "$2" ]; then
-            echo "Usage: release-version <old-version> <new-version>"
-            exit 1
-          fi
+    exec ${pkgs.zsh}/bin/zsh -c '
+      if [ -z "$1" ] || [ -z "$2" ]; then
+        echo "Usage: release-version <old-version> <new-version>"
+        exit 1
+      fi
 
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "Error: Working tree is dirty. Commit or stash changes before running release-version."
-            exit 1
-          fi
+      if [ -n "$(git status --porcelain)" ]; then
+        echo "Error: Working tree is dirty. Commit or stash changes before running release-version."
+        exit 1
+      fi
 
-          bump-version "$1" "$2" || exit 1
+      bump-version "$1" "$2" || exit 1
 
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "Error: No files were modified."
-            exit 1
-          fi
+      if [ -z "$(git status --porcelain)" ]; then
+        echo "Error: No files were modified."
+        exit 1
+      fi
 
-          git add -A
-          git commit -m "chore(release): version bump $1 -> $2"
-          git push
+      git add -A
+      git commit -m "chore(release): version bump $1 -> $2"
+      git push
 
-          label="Release"
-          vared -p "Release label: " label < /dev/tty > /dev/tty
-          if [ -z "$label" ]; then
-            label="Release"
-          fi
+      label="Release"
+      vared -p "Release label: " label < /dev/tty > /dev/tty
+      if [ -z "$label" ]; then
+        label="Release"
+      fi
 
-          today=$(date +%d-%m-%Y)
-          git tag "v$2" -m "$label: v$2 [$today]"
-          git push --tags
+      today=$(date +%d-%m-%Y)
+      git tag "v$2" -m "$label: v$2 [$today]"
+      git push --tags
 
-          echo "Released v$2 successfully!"
-        ' _ "$@"
+      echo "Released v$2 successfully!"
+    ' _ "$@"
   '';
 }
