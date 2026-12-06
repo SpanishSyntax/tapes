@@ -5,7 +5,7 @@ edition = "2024"
 description = "Atomic dotfiles switcher for Linux and Ricing."
 readme = "README.md"
 repository = "https://github.com/futurekismo-oss/tapes"
-license = "MIT"
+license = "GPL-3.0-only"
 exclude = [
   "media/",
 ]
